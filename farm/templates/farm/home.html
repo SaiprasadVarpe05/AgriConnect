@@ -1,0 +1,38 @@
+{% extends 'farm/base.html' %}
+{% block content %}
+<div class="card text-center mb-4" style="padding: 40px 20px; border-top: 5px solid #198754;">
+    <h1 style="color: #14532d; margin-bottom: 12px;">🌾 Welcome to AgriConnect</h1>
+    <p class="text-muted" style="max-width: 650px; margin: 0 auto 24px auto; font-size: 1.05rem;">
+        A simple, all-in-one digital assistant for farmers to track crop cycles, manage farm expenses and harvest income, and connect directly with buyers.
+    </p>
+    <div class="d-flex justify-content-center" style="gap: 14px;">
+        <a href="{% url 'marketplace' %}" class="btn btn-success">🛒 Browse Fresh Products</a>
+        {% if user.is_authenticated %}
+        <a href="{% url 'dashboard' %}" class="btn btn-outline-success">Go to My Dashboard</a>
+        {% else %}
+        <a href="{% url 'register' %}" class="btn btn-outline-success">Registration</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card border-success h-100">
+            <h4>🌱 Crop Lifecycle Tracking</h4>
+            <p class="text-muted">Record planting dates, monitor expected harvest schedules, and update crop growth status in one click.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-primary h-100">
+            <h4>💰 Expense & Profit Ledger</h4>
+            <p class="text-muted">Log spending on seeds, fertilizers, and labor alongside harvest sales to automatically calculate net profit or loss.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-dark h-100">
+            <h4>📢 Direct Farmer-to-Buyer Market</h4>
+            <p class="text-muted">List harvested produce with quantity, price, and location so local buyers can search and contact you directly.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

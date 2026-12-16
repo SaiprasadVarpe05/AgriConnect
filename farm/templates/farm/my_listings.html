@@ -1,0 +1,51 @@
+{% extends 'farm/base.html' %}
+{% block content %}
+<h2 class="mb-3">📢 Post Products for Sale</h2>
+<form method="POST" class="card mb-4">
+    {% csrf_token %}
+    <h4 class="mb-3">➕ Post Products for Sale</h4>
+    <div class="row">
+        <div class="col-md-4 form-group">
+            <label>Crop Name</label>
+            <input type="text" name="crop_name" class="form-control" placeholder="e.g., Red Onion, Basmati Rice" required>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Available Quantity</label>
+            <input type="text" name="quantity" class="form-control" placeholder="e.g., 500 kg or 10 Quintals" required>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Selling Price</label>
+            <input type="text" name="price" class="form-control" placeholder="e.g., ₹25 / kg" required>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Farm Location (City / Village)</label>
+            <input type="text" name="location" class="form-control" placeholder="e.g., Pimpri-Chinchwad, Pune" required>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Contact Phone Number</label>
+            <input type="text" name="contact_phone" class="form-control" placeholder="10-digit mobile number" required>
+            <span class="form-hint">Buyers will call this number directly</span>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-success">Publish Listing</button>
+</form>
+
+<table class="table table-bordered bg-white shadow-sm">
+    <thead><tr><th>Crop</th><th>Quantity</th><th>Price</th><th>Location</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+        {% for item in listings %}
+        <tr>
+            <td>{{ item.crop_name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.price }}</td>
+            <td>{{ item.location }}</td>
+            <td>{% if item.is_available %}<span class="badge bg-success">Available</span>{% else %}<span class="badge bg-secondary">Sold</span>{% endif %}</td>
+            <td>
+                <a href="{% url 'toggle_listing' item.pk %}" class="btn btn-warning btn-sm">Toggle Status</a>
+                <a href="{% url 'delete_listing' item.pk %}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

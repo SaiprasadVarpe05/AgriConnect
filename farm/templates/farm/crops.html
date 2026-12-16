@@ -1,0 +1,58 @@
+{% extends 'farm/base.html' %}
+{% block content %}
+<h2 class="mb-3">🌱 My Crops</h2>
+<form method="POST" class="card mb-4 p-3 shadow-sm">
+    {% csrf_token %}
+    <h4 class="mb-3">➕ Add New Crop</h4>
+    <div class="row g-2">
+        <div class="col-md-3 form-group">
+            <label>Crop Name</label>
+            <input type="text" name="name" class="form-control" placeholder="e.g., Wheat, Tomato" required>
+        </div>
+        <div class="col-md-3 form-group">
+            <label>Planting Date</label>
+            <input type="date" name="planting_date" class="form-control" required>
+            <span class="form-hint text-muted small">Date seeds were sown</span>
+        </div>
+        <div class="col-md-3 form-group">
+            <label>Expected Harvest Date</label>
+            <input type="date" name="expected_harvest" class="form-control" required>
+            <span class="form-hint text-muted small">Estimated harvesting date</span>
+        </div>
+        <div class="col-md-3 form-group">
+            <label>Current Crop Status</label>
+            <select name="status" class="form-select">
+                <option value="Planted">Planted (Just sown)</option>
+                <option value="Growing">Growing (In progress)</option>
+                <option value="Harvested">Harvested (Completed)</option>
+            </select>
+        </div>
+    </div>
+    <div class="mt-3">
+        <button type="submit" class="btn btn-success">Save Crop</button>
+    </div>
+</form>
+<table class="table table-bordered bg-white shadow-sm">
+    <thead><tr><th>Crop</th><th>Planted</th><th>Expected Harvest</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>
+        {% for crop in crops %}
+        <tr>
+            <td>{{ crop.name }}</td>
+            <td>{{ crop.planting_date }}</td>
+            <td>{{ crop.expected_harvest }}</td>
+            <td>
+                <form method="POST" action="{% url 'update_crop_status' crop.pk %}" class="d-flex">
+                    {% csrf_token %}
+                    <select name="status" class="form-select form-select-sm me-2" onchange="this.form.submit()">
+                        <option value="Planted" {% if crop.status == 'Planted' %}selected{% endif %}>Planted</option>
+                        <option value="Growing" {% if crop.status == 'Growing' %}selected{% endif %}>Growing</option>
+                        <option value="Harvested" {% if crop.status == 'Harvested' %}selected{% endif %}>Harvested</option>
+                    </select>
+                </form>
+            </td>
+            <td><a href="{% url 'delete_crop' crop.pk %}" class="btn btn-danger btn-sm">Delete</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends 'farm/base.html' %}
+{% block content %}
+<h2 class="mb-3">👤 Farmer Profile Settings</h2>
+
+{% if messages %}
+    {% for message in messages %}
+    <div class="card mb-3" style="background: #d1e7dd; color: #0f5132; border-color: #badbcc; padding: 12px;">
+        ✅ {{ message }}
+    </div>
+    {% endfor %}
+{% endif %}
+
+<div class="row">
+    <!-- Left Card: Personal Details -->
+    <div class="col-md-5">
+        <form method="POST" class="card border-success mb-4">
+            {% csrf_token %}
+            <h4 class="mb-3">Personal Details</h4>
+            <div class="form-group mb-3">
+                <label>Username (Cannot be changed)</label>
+                <input type="text" class="form-control" value="{{ user.username }}" disabled style="background: #e9ecef;">
+            </div>
+            <div class="form-group mb-3">
+                <label>First Name</label>
+                <input type="text" name="first_name" class="form-control" value="{{ user.first_name }}" placeholder="Enter first name">
+            </div>
+            <div class="form-group mb-3">
+                <label>Last Name</label>
+                <input type="text" name="last_name" class="form-control" value="{{ user.last_name }}" placeholder="Enter last name">
+            </div>
+            <div class="form-group mb-3">
+                <label>Email Address</label>
+                <input type="email" name="email" class="form-control" value="{{ user.email }}" placeholder="farmer@example.com">
+            </div>
+            <div class="form-group mb-3">
+                <label>Default Contact Phone</label>
+                <input type="text" name="phone" class="form-control" value="{{ profile.phone }}" placeholder="10-digit mobile number">
+            </div>
+            <div class="form-group mb-3">
+                <label>Farm Location (City / Village)</label>
+                <input type="text" name="location" class="form-control" value="{{ profile.location }}" placeholder="e.g., Nigdi, Pune">
+            </div>
+            <button type="submit" name="update_profile" class="btn btn-success w-100">Save Profile Changes</button>
+        </form>
+    </div>
+
+    <!-- Right Column: Change Password & Delete Account -->
+    <div class="col-md-5">
+        <form method="POST" class="card border-primary mb-4">
+            {% csrf_token %}
+            <h4 class="mb-3">🔒 Change Password</h4>
+            {{ password_form.as_p }}
+            <button type="submit" name="change_password" class="btn btn-success w-100">Update Password</button>
+        </form>
+
+        <div class="card border-danger">
+            <h4 class="text-danger mb-2">⚠️ Danger Zone</h4>
+            <p class="text-muted mb-3" style="font-size: 0.9rem;">
+                Deleting your account will permanently erase your profile, crops, transactions, and marketplace listings.
+            </p>
+            <form method="POST" action="{% url 'delete_account' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger w-100">Delete My Account Permanently</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

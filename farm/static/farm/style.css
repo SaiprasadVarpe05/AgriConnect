@@ -1,0 +1,81 @@
+/* Base & Reset */
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+body { background-color: #f4f7f5; color: #222; line-height: 1.5; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+
+/* Navbar */
+.navbar { background-color: #198754; color: #fff; padding: 14px 0; margin-bottom: 24px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+.navbar .container, .navbar-collapse { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+.navbar-brand { color: #fff; font-size: 1.35rem; font-weight: bold; text-decoration: none; }
+.navbar-nav { display: flex; list-style: none; align-items: center; gap: 16px; }
+.nav-link { color: #e9f5ee; text-decoration: none; font-weight: 500; }
+.nav-link:hover { color: #fff; text-decoration: underline; }
+
+/* Layout & Cards */
+.row { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; }
+.col-md-1 { flex: 1 1 70px; }
+.col-md-2 { flex: 1 1 140px; }
+.col-md-3 { flex: 1 1 220px; }
+.col-md-4 { flex: 1 1 300px; }
+.col-md-5 { flex: 1 1 400px; }
+.justify-content-center { justify-content: center; }
+.d-flex { display: flex; align-items: center; gap: 10px; }
+.justify-content-between { justify-content: space-between; }
+
+.card { background: #fff; border-radius: 8px; padding: 18px; border: 1px solid #dce4df; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+.border-success { border-top: 4px solid #198754; }
+.border-primary { border-top: 4px solid #0d6efd; }
+.border-danger { border-top: 4px solid #dc3545; }
+.border-dark { border-top: 4px solid #333; }
+
+/* Typography & Colors */
+h2 { margin-bottom: 16px; color: #14532d; }
+h3 { margin-top: 6px; font-size: 1.6rem; }
+.text-center { text-align: center; }
+.text-success { color: #198754; }
+.text-primary { color: #0d6efd; }
+.text-danger { color: #dc3545; }
+.text-muted { color: #6c757d; }
+.mb-3 { margin-bottom: 16px; }
+.mb-4 { margin-bottom: 24px; }
+
+/* Forms & Inputs */
+.form-control, .form-select, input[type="text"], input[type="password"], input[type="date"], input[type="number"], select {
+    width: 100%; padding: 8px 12px; border: 1px solid #ccc; border-radius: 5px; font-size: 0.95rem;
+}
+form p { margin-bottom: 12px; }
+form label { display: block; font-weight: 600; margin-bottom: 4px; }
+
+/* Buttons */
+.btn { display: inline-block; padding: 8px 14px; border-radius: 5px; border: none; cursor: pointer; text-decoration: none; font-size: 0.9rem; font-weight: 600; text-align: center; }
+.btn-sm { padding: 5px 10px; font-size: 0.82rem; }
+.w-100 { width: 100%; }
+.w-50 { width: 50%; }
+.btn-success { background-color: #198754; color: #fff; }
+.btn-success:hover { background-color: #146c43; }
+.btn-danger { background-color: #dc3545; color: #fff; }
+.btn-warning { background-color: #ffc107; color: #000; }
+.btn-outline-success { border: 1px solid #198754; color: #198754; background: transparent; }
+.btn-outline-light { border: 1px solid #fff; color: #fff; padding: 4px 10px; }
+
+/* Tables & Badges */
+.table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+.table th, .table td { padding: 12px; border: 1px solid #e2e8f0; text-align: left; }
+.table th { background-color: #e9f5ee; color: #14532d; }
+.badge { padding: 4px 8px; border-radius: 12px; font-size: 0.78rem; color: #fff; font-weight: 600; }
+.bg-success { background-color: #198754; }
+.bg-danger { background-color: #dc3545; }
+.bg-secondary { background-color: #6c757d; }
+
+/* Active Navbar Tab Highlight */
+.nav-link { padding: 6px 12px; border-radius: 5px; transition: background 0.2s; }
+.nav-link.active { background-color: #14532d; color: #fff; font-weight: 700; text-decoration: none; border-bottom: 2px solid #a3e635; }
+
+/* Clear Form Field Guidance */
+.form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: #14532d; margin-bottom: 4px; }
+.form-hint { display: block; font-size: 0.75rem; color: #6c757d; margin-top: 2px; }
+
+/* Navbar Profile Icon Button */
+/* .profile-btn { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.15); color: #fff; padding: 4px 6px 4px 6px; border-radius: 20px; text-decoration: none; font-weight: 600; font-size: 0.9rem; border: 1px solid rgba(255,255,255,0.3); } */
+.profile-btn:hover, .profile-btn.active { background: #14532d; border-color: #a3e635; }
+.nav-avatar-icon { width: 50px; height: 50px; border-radius: 50%; background: #d0caca; color: #198754; display: flex; align-items: center; justify-content: center; font-size: 1.9rem; }
